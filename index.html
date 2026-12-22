@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0dc">
+  <title>教師主畫面｜這草有毒！</title>
+  <style>
+    :root{font-family:system-ui,'Noto Sans TC',sans-serif;color:#263326;background:#f4f0df;--green:#315a3d;--paper:#fffdf6;--muted:#6e786b;--line:#ddd8c7}*{box-sizing:border-box}body{margin:0}.shell{max-width:1440px;margin:auto;padding:28px 22px 50px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}h1{font-size:clamp(26px,4vw,38px);margin:0}.eyebrow{margin:0 0 5px;color:var(--green);font-size:11px;letter-spacing:.12em;font-weight:800}.muted{color:var(--muted);font-size:13px}.tabs{display:flex;gap:5px;padding:4px;border-radius:12px;background:#e9e7d9}.tabs a{padding:9px 14px;border-radius:9px;color:#56614e;text-decoration:none;font-size:13px;font-weight:750}.tabs .active{background:var(--green);color:#fff8df}.intro{margin-bottom:18px;line-height:1.65}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.qr-card{display:grid;grid-template-columns:minmax(0,1fr) 170px;align-items:center;gap:12px 18px;background:var(--paper);border:2px solid #789264;border-radius:18px;padding:18px;box-shadow:0 8px 24px #47391d12}.qr-card h2{font-size:22px;margin:0 0 7px}.qr-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}.qr-card .url{font-size:10px;overflow-wrap:anywhere;margin-top:8px}.qr-open{grid-column:2;grid-row:1;border:0;border-radius:12px;padding:5px;background:#fff;cursor:pointer;box-shadow:0 2px 10px #47391d18}.qr-open img{display:block;width:160px;height:160px}.room-live{grid-column:1/-1;border-top:1px solid #e5e1d2;padding-top:12px;min-width:0}.live-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.live-head strong{font-size:15px}.status-pill{border-radius:999px;padding:5px 10px;background:#e8ecd9;color:#4d633f;font-size:12px;font-weight:800;white-space:nowrap}.status-pill.playing{background:#cce8c9;color:#205732}.status-pill.countdown{background:#ffe3a5;color:#745316}.status-pill.finished{background:#eadcf2;color:#653b75}.room-meta{display:flex;flex-wrap:wrap;gap:7px 16px;color:#58634f;font-size:13px;margin-bottom:8px}.live-roster{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}.roster-chip{border-radius:999px;background:#f0efdf;padding:5px 9px;font-size:12px;color:#465343}.roster-chip.host{background:#dce8bf;color:#314a34;font-weight:800}.live-rank{display:grid;gap:5px;margin:7px 0 0;padding:0;list-style:none}.live-rank li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;border-radius:9px;background:#f6f3e8;padding:6px 9px;font-size:13px}.rank-medal{font-weight:900;color:#896423}.live-rank b{white-space:nowrap}.all-ranks{margin-top:8px;font-size:12px}.all-ranks summary{cursor:pointer;color:#52614c;font-weight:750}.qr-card .all-ranks ol{margin:6px 0 0;padding-left:25px}.qr-card .all-ranks li{padding:3px 0;font-size:12px}.live-empty{font-size:13px;color:var(--muted)}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}.button{display:inline-block;border:0;border-radius:11px;padding:11px 15px;background:var(--green);color:#fff8df;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}.button.secondary{background:#e9edda;color:#315a3d}.note{padding:14px 16px;border-radius:13px;background:#e8ecd9;color:#52614c;font-size:13px;line-height:1.6}.error{color:#a43a2c;font-size:13px;margin:4px 0 0}.qr-modal[hidden],[hidden]{display:none!important}.qr-modal{position:fixed;inset:0;z-index:50;background:#152018ed;color:#fff;display:grid;place-items:center;padding:22px}.qr-modal-inner{text-align:center;position:relative;width:min(100%,780px)}.qr-modal h2{font-size:clamp(30px,5vw,52px);margin:0 0 12px}.qr-modal img{width:min(68vw,68vh,560px);height:min(68vw,68vh,560px);background:white;border:14px solid white;border-radius:10px}.qr-modal p{font-size:18px}.qr-modal .button{background:#f8e9ae;color:#263326;margin:10px}.modal-close{position:absolute;right:0;top:0;font-size:25px;background:#ffffff22;color:white;border:0;border-radius:50%;width:48px;height:48px;cursor:pointer}
+    .away-count{padding:3px 8px;border-radius:999px;background:#fde3dc;color:#8f3428;font-weight:850}.roster-chip.away{background:#fde3dc;color:#8f3428;outline:1px solid #d98a7a}
+    .referee-bar{margin:0 0 18px;padding:14px 16px;border-radius:16px;border:2px solid #cbd5b8;background:#fffdf6;display:flex;flex-direction:column;gap:10px}
+    .referee-bar[data-state="ok"]{border-color:#7ea575;background:#eef7ea}
+    .referee-bar[data-state="standby"]{border-color:#d8ba68;background:#fff9e4}
+    .referee-bar[data-state="warn"]{border-color:#d98a7a;background:#fff1eb}
+    .referee-bar-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+    .referee-bar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1}
+    .referee-badge{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;background:#315a3d;color:#fff8df;white-space:nowrap}
+    .referee-bar[data-state="warn"] .referee-badge{background:#a1392d}
+    .referee-bar[data-state="standby"] .referee-badge{background:#9b6f1e}
+    .referee-text{font-size:13px;line-height:1.5;color:#2e3d2f}
+    .quick-login{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:6px;border-top:1px solid #00000014}
+    .quick-login input{padding:9px 11px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;min-width:190px;flex:1}
+    @media(max-width:700px){.shell{padding:18px 12px}.grid{grid-template-columns:1fr}.qr-card{grid-template-columns:minmax(0,1fr) 116px;padding:13px;gap:10px}.qr-open img{width:108px;height:108px}.qr-card h2{font-size:18px}header{align-items:flex-start;flex-wrap:wrap}.tabs{order:3;width:100%;justify-content:center}.room-meta{font-size:12px}.live-rank li{font-size:12px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">GAME ENTRANCE · CLASSROOM · FIREBASE MODE B</p>
+        <h1>這草有毒！｜遊戲入口</h1>
+        <p class="muted">選擇桌次並點擊 QR，可放大後投影給該桌同學掃描。</p>
+      </div>
+      <nav class="tabs" aria-label="入口頁籤">
+        <a class="active" href="./">遊戲入口</a>
+        <a href="teacher.html">教師端成績</a>
+      </nav>
+    </header>
+
+    <section id="refereeBar" class="referee-bar" data-state="warn" aria-live="polite">
+      <div class="referee-bar-head">
+        <div class="referee-bar-left">
+          <span id="refereeStatusBadge" class="referee-badge">連線中</span>
+          <span id="refereeStatusText" class="referee-text">正在連線 Firebase Realtime Database…</span>
+        </div>
+        <div>
+          <button id="toggleTeacherLoginBtn" class="button secondary" type="button" hidden>教師登入</button>
+          <button id="teacherLogoutBtn" class="button secondary" type="button" hidden>登出教師帳號</button>
+        </div>
+      </div>
+      <form id="teacherQuickLoginForm" class="quick-login" hidden>
+        <input id="teacherEmailInput" type="email" autocomplete="username" value="s86283@ckjh.tc.edu.tw" placeholder="s86283@ckjh.tc.edu.tw" required>
+        <input id="teacherPasswordInput" type="password" autocomplete="current-password" placeholder="教師密碼" required>
+        <button id="teacherLoginBtn" class="button" type="submit">登入並啟動遊戲主機</button>
+        <p id="teacherAuthError" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <p id="hint" class="intro">正在產生四桌加入網址與即時賽況…</p>
+    <section id="qrGrid" class="grid"></section>
+    <div class="actions">
+      <a class="button" href="qr.html">列印四桌 QR 碼</a>
+      <button id="refreshButton" class="button" type="button">重新整理 QR</button>
+    </div>
+    <p class="note">本版本採用「模式 B 教師頁裁判」＋ Firebase Realtime Database 即時同步。上課期間請保持已登入的「遊戲入口」或「教師端」分頁開啟，所有發牌、手牌隱私隔離、10 秒開局倒數、20 秒辨識作答與 AI 出牌皆由教師瀏覽器自動運算並即時同步至四桌平板。</p>
+  </main>
+
+  <section id="qrModal" class="qr-modal" hidden aria-modal="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="qr-modal-inner">
+      <button id="closeModal" class="modal-close" aria-label="關閉 QR 放大畫面">×</button>
+      <h2 id="modalTitle"></h2>
+      <img id="modalQr" alt="放大的桌次 QR 碼">
+      <p id="modalUrl"></p>
+      <button id="fullscreenButton" class="button" type="button">進入全螢幕</button>
+    </div>
+  </section>
+
+  <script type="module" src="index-app.js"></script>
+</body>
+</html>

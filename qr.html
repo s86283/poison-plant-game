@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>列印四桌 QR 碼｜這草有毒！</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .qr-page{max-width:1100px;margin:auto;padding:28px}.qr-tools{background:#fffdf5;padding:18px;border-radius:16px;margin:18px 0}.qr-tools label{font-weight:700}.qr-tools input{margin:8px 0;width:min(100%,560px);padding:11px;border:1px solid #c9c8b8;border-radius:9px}.qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.qr-card{min-height:340px;background:white;border:2px solid #36583c;border-radius:18px;display:grid;place-items:center;text-align:center;padding:20px;break-inside:avoid}.qr-card h2{font-size:28px;margin:0}.qr-card img{width:220px;height:220px}.qr-card p{font-size:12px;color:#66705d;margin:0}.qr-actions{display:flex;gap:10px;margin:12px 0;align-items:center}.qr-url{font-size:10px;overflow-wrap:anywhere;color:#66705d}.qr-warning{color:#a14738}.qr-ok{color:#315a3d;font-weight:700}.qr-page .button{margin:0 6px 0 0}@media print{body{background:white}.app-shell{display:none}.qr-page{padding:0;max-width:none}.qr-tools,.qr-actions{display:none}.qr-grid{gap:8mm}.qr-card{min-height:125mm;border:1.5pt solid #36583c}.qr-card img{width:68mm;height:68mm}.qr-card h2{font-size:24pt}}
+  </style>
+</head>
+<body>
+  <main class="qr-page">
+    <h1>這草有毒！｜四桌加入 QR 碼</h1>
+    <div class="qr-tools">
+      <label for="baseUrl">學生掃描用的遊戲公開網址（GitHub Pages 網址）</label><br>
+      <input id="baseUrl" type="url" spellcheck="false">
+      <p id="addressHint" class="qr-ok">正在偵測目前網址…</p>
+      <p>QR 碼會直接帶到指定桌次，印製完成後每堂課都能重複使用（只要 GitHub Pages 網址不變）。</p>
+      <div class="qr-actions"><button class="button button-primary" id="printButton">列印 / 存成 PDF</button><a href="./">回教師主畫面</a></div>
+    </div>
+    <section class="qr-grid" id="qrGrid"></section>
+  </main>
+  <script>
+    const field = document.querySelector('#baseUrl');
+    const hint = document.querySelector('#addressHint');
+    const grid = document.querySelector('#qrGrid');
+
+    function render() {
+      const base = field.value.trim().replace(/\/+$/, '');
+      try {
+        const u = new URL(base);
+        const local = ['localhost', '127.0.0.1', '0.0.0.0'].includes(u.hostname);
+        hint.textContent = local
+          ? '這是本機測試網址，學生平板無法使用；請改填正式部署後的 GitHub Pages 網址。'
+          : '已偵測到公開網址，學生掃描即可直接進入對應桌次！';
+        hint.className = local ? 'qr-warning' : 'qr-ok';
+        grid.innerHTML = [1, 2, 3, 4].map(n => {
+          const target = `${base}/play.html?room=${n}`;
+          const src = `https://quickchart.io/qr?size=500&margin=2&text=${encodeURIComponent(target)}`;
+          return `<article class="qr-card"><h2>第 ${n} 桌</h2><img src="${src}" alt="第 ${n} 桌加入 QR 碼"><p>掃碼加入第 ${n} 桌</p><p class="qr-url">${target}</p></article>`;
+        }).join('');
+      } catch {
+        hint.textContent = '請輸入完整網址，例如 https://你的帳號.github.io/poison-plant-game';
+        hint.className = 'qr-warning';
+        grid.innerHTML = '';
+      }
+    }
+
+    document.querySelector('#printButton').addEventListener('click', () => window.print());
+    field.addEventListener('input', render);
+    field.value = new URL('./', location.href).href.replace(/\/+$/, '');
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0dc">
+  <title>教師端｜這草有毒！</title>
+  <style>
+    :root{font-family:system-ui,'Noto Sans TC',sans-serif;color:#263326;background:#f4f0df;--green:#315a3d;--paper:#fffdf6;--muted:#6e786b;--line:#ddd8c7;--gold:#f1cc72}*{box-sizing:border-box}body{margin:0}.shell{max-width:1300px;margin:auto;padding:24px 18px 50px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}h1{font-size:clamp(24px,4vw,36px);margin:0}h2{font-size:20px;margin:0 0 12px}h3{font-size:17px;margin:0}.eyebrow{margin:0 0 5px;color:var(--green);font-size:11px;letter-spacing:.12em;font-weight:800}.muted{color:var(--muted);font-size:13px}.login,.panel,.room{background:var(--paper);border:1px solid white;border-radius:18px;box-shadow:0 8px 26px #423a2510}.login{max-width:430px;margin:10vh auto;padding:26px}.login p{line-height:1.6;color:var(--muted)}label{display:block;font-size:13px;font-weight:700;margin:15px 0 7px}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;font:inherit}.button{border:0;border-radius:11px;padding:11px 15px;background:var(--green);color:#fff8df;font:inherit;font-weight:750;cursor:pointer}.login .button{width:100%;margin-top:16px}.error{color:#a1392d;min-height:20px;font-size:13px}.dashboard[hidden],.login[hidden],[hidden]{display:none!important}.summary{display:grid;grid-template-columns:repeat(2,minmax(180px,1fr));max-width:760px;gap:12px;margin-bottom:16px}.metric{padding:17px;background:var(--paper);border:1px solid white;border-radius:16px}.metric span{display:block;color:var(--muted);font-size:12px}.metric b{display:block;font-size:26px;margin-top:3px}.panel{padding:19px;margin-bottom:16px;overflow:hidden}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:480px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #ebe7db;font-size:13px}th{font-size:11px;color:var(--muted);white-space:nowrap}.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.room{padding:17px;border:2px solid #e5e0cf}.room-head{display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:12px}.badge{padding:5px 9px;border-radius:999px;background:#e8ecd9;color:var(--green);font-size:11px;font-weight:750;white-space:nowrap}.badge.playing{background:#f8df9d;color:#55390c}details{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}summary{cursor:pointer;font-weight:750;font-size:13px}.empty{padding:14px;color:var(--muted);font-size:13px}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.toolbar .muted{margin:0}.footer{font-size:11px;color:var(--muted);margin-top:16px}.app-tabs{display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:#e9e7d9}.app-tabs a{padding:8px 12px;border-radius:9px;color:#56614e;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}.app-tabs a.tab-active{background:var(--green);color:#fff8df;box-shadow:0 2px 6px #26332622}
+    .version-warning{padding:11px 13px;background:#ffebe2;border:1px solid #df947d;border-radius:10px;color:#803721;font-size:13px;font-weight:700;line-height:1.5}.away-alert{margin:0 0 12px;padding:12px 14px;border:1px solid #d98a7a;border-left:5px solid #a94335;border-radius:12px;background:#fff0e9;color:#81362c}.away-alert strong{font-size:14px}.away-alert ul{margin:6px 0;padding-left:22px}.away-alert li{font-size:13px;line-height:1.6}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.button.danger{background:#8e3d32}.button:hover{filter:brightness(1.05)}.setting-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.setting-state{font-weight:800;color:var(--green)}.setting-note{font-size:13px;line-height:1.65;color:var(--muted);margin:8px 0 0}.button.secondary{background:#e9edda;color:#315a3d}
+    @media(max-width:750px){.summary{grid-template-columns:repeat(2,1fr)}.rooms{grid-template-columns:1fr}.shell{padding:18px 12px}header{align-items:flex-start;flex-wrap:wrap}.app-tabs{order:3;width:100%;justify-content:center}.actions .button{flex:1 1 42%}.setting-row .button{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section id="teacherLogin" class="login" hidden>
+      <p class="eyebrow">TEACHER ACCESS · FIREBASE AUTH</p>
+      <h1>教師端登入</h1>
+      <p>使用你在 Firebase 建立的教師 Email 與密碼登入，查看成績、管理課堂設定並自動備援主機裁判。</p>
+      <form id="teacherLoginForm">
+        <label for="teacherEmail">教師信箱（Email）</label>
+        <input id="teacherEmail" name="email" type="email" autocomplete="username" value="s86283@ckjh.tc.edu.tw" placeholder="s86283@ckjh.tc.edu.tw" required>
+        <label for="teacherPassword">教師密碼</label>
+        <input id="teacherPassword" name="password" type="password" autocomplete="current-password" required>
+        <button class="button" type="submit">登入教師端</button>
+        <p id="loginError" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" class="dashboard" hidden>
+      <header>
+        <div>
+          <p class="eyebrow">TEACHER DASHBOARD</p>
+          <h1>這草有毒！｜教師端</h1>
+          <p class="muted">每局成績與累計分數；四桌即時賽況請看遊戲入口</p>
+        </div>
+        <nav class="app-tabs" aria-label="教師主畫面頁籤">
+          <a href="./">遊戲入口</a>
+          <a class="tab-active" href="teacher.html">教師端成績</a>
+        </nav>
+        <div class="toolbar">
+          <span id="refereeStatusPill" class="badge">連線中</span>
+          <span id="updated" class="muted"></span>
+          <button id="teacherLogout" class="button secondary" type="button" hidden>登出</button>
+        </div>
+      </header>
+
+      <div class="actions">
+        <button id="downloadCsv" class="button">下載每局成績 CSV</button>
+        <button id="downloadTeamCsv" class="button">下載小隊累計 CSV</button>
+        <button id="downloadJson" class="button">下載 JSON 備份</button>
+        <button id="clearRecords" class="button danger">清除已結算紀錄</button>
+      </div>
+
+      <section class="panel">
+        <h2>課堂功能設定</h2>
+        <p id="serverVersionWarning" class="version-warning" hidden>資料庫格式版本不一致，請重新整理或清除舊資料。</p>
+        <div class="setting-row">
+          <span>桌長 AI 補位：<b id="aiFillState" class="setting-state">讀取中</b></span>
+          <button id="aiFillToggle" class="button secondary" type="button">切換 AI 補位</button>
+        </div>
+        <p class="setting-note">開啟時，等待中的桌長可選擇要加入幾位 AI；關閉後會隱藏補位操作，並移除等待中桌次的 AI（倒數桌會同步取消倒數）。已開始或剛結束的遊戲會保留 AI 結算；桌長開啟下一局時會移除 AI。</p>
+      </section>
+
+      <section id="metrics" class="summary"></section>
+      <section class="panel"><h2>學生個人累計分數</h2><div id="totals" class="table-wrap"></div></section>
+      <section class="panel"><h2>小隊累計分數</h2><div id="teamTotals" class="table-wrap"></div></section>
+      <h2>各桌歷局成績</h2>
+      <section id="rooms" class="rooms"></section>
+
+      <p class="footer">成績透過 Firebase Realtime Database 即時同步並持久化保存。建議先下載備份，再輸入 0000 清除。進行中或倒數桌次存在時不可清除；確認清除後四桌會重置，入口排名與本期計數歸零。</p>
+    </section>
+  </main>
+  <script type="module" src="teacher.js"></script>
+</body>
+</html>

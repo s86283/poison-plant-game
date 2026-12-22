@@ -1,0 +1,69 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "referee": {
+      "active": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'"
+      },
+      "aiFillEnabled": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'"
+      }
+    },
+
+    "public": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'"
+    },
+
+    "private": {
+      "players": {
+        ".read": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'",
+        ".write": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'",
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid"
+        }
+      },
+      "presence": {
+        ".read": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'",
+        ".write": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'",
+        "$roomId": {
+          "$uid": {
+            ".read": "auth != null && auth.uid == $uid",
+            ".write": "auth != null && auth.uid == $uid"
+          }
+        }
+      }
+    },
+
+    "commands": {
+      ".read": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'",
+      ".write": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        "$cmdId": {
+          ".write": "auth != null && auth.uid == $uid"
+        }
+      }
+    },
+
+    "responses": {
+      ".read": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'",
+      ".write": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        "$cmdId": {
+          ".write": "auth != null && auth.uid == $uid && !newData.exists()"
+        }
+      }
+    },
+
+    "teacher": {
+      ".read": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'",
+      ".write": "auth != null && auth.token.email == 's86283@ckjh.tc.edu.tw' && auth.token.firebase.sign_in_provider == 'password'"
+    }
+  }
+}

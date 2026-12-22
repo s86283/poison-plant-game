@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f0dc">
+  <title>這草有毒！｜線上桌遊</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">草</div>
+      <div><p class="eyebrow">SCOUTS · PLANT SAFETY GAME</p><h1>這草有毒！</h1></div>
+      <div class="connection"><span class="live-dot"></span><span id="connectionLabel">連線中</span></div>
+    </header>
+
+    <div id="refereeOfflineNotice" class="referee-offline-notice" role="status" hidden>
+      ⚠ 目前尚未偵測到教師主機連線，請確認老師電腦已開啟「遊戲入口」或「教師端」並登入教師帳號。
+    </div>
+
+    <section id="joinView" class="join-view">
+      <div class="intro-copy">
+        <p class="eyebrow">四桌同時開局 · 4–8 人一桌</p>
+        <h2>選一桌，<br>一起認識有毒植物。</h2>
+        <p>用自己的平板加入桌次。你的手牌只有你看得到；植物牌、已出的元素牌與分數會同步顯示給同桌所有人。</p>
+      </div>
+      <div class="join-card">
+        <div class="entry-choices" role="group" aria-label="選擇加入方式">
+          <button id="newPlayerGuideButton" class="entry-choice" type="button"><strong>第一次玩？</strong><span>看快速玩法說明</span></button>
+          <button id="returningPlayerButton" class="entry-choice secondary" type="button"><strong>玩過了</strong><span>直接填資料加入</span></button>
+        </div>
+        <p class="field-heading">請填寫班級與座號（小隊選填）</p>
+        <div class="student-fields">
+          <label for="classCode">班級代碼<input id="classCode" type="text" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{3}" placeholder="720" aria-describedby="classHint"></label>
+          <label for="seatNo">座號<input id="seatNo" type="text" inputmode="numeric" autocomplete="off" maxlength="2" pattern="[0-9]{1,2}" placeholder="36"></label>
+          <label for="teamNo">小隊（選填）<input id="teamNo" type="text" inputmode="numeric" autocomplete="off" maxlength="2" pattern="[0-9]{1,2}" placeholder="可留白"></label>
+        </div>
+        <p id="classHint" class="field-hint">示例：班級代碼 720、座號 36（組合為 72036）；小隊可留白。成績表會分欄方便 Excel 排序。</p>
+        <div class="room-grid" id="roomGrid" aria-label="選擇桌次"></div>
+        <p class="join-hint" id="joinHint">填好班級與座號，小隊可留白，再選擇桌次加入。</p>
+        <details class="safety-reminder">
+          <summary>真實誤食時的安全提醒與大里、霧峰求助資訊</summary>
+          <p><strong>這不是遊戲步驟：</strong>若懷疑有人誤食植物，立即告知老師／家長並聯絡專業人員；不要催吐，也不要自行嘗試偏方。記下可能的植物、部位、時間與症狀；只有在不需冒險或接觸植物的情況下才拍照或保留樣本。</p>
+          <ul>
+            <li>緊急狀況：撥 <a href="tel:119">119</a>。由救護人員評估及安排送醫。</li>
+            <li>24 小時毒物諮詢：臺北榮總臨床毒物中心 <a href="tel:0228717121">02-2871-7121</a>。</li>
+            <li>大里：<a href="https://www.health.taichung.gov.tw/416287/post" target="_blank" rel="noopener">大里仁愛醫院（臺中市衛生局資料）</a>，04-2481-9900。</li>
+            <li>霧峰：<a href="https://www.health.taichung.gov.tw/26198/27035/27059/417782/" target="_blank" rel="noopener">亞洲大學附屬醫院（臺中市衛生局資料）</a>，04-2332-9888。</li>
+          </ul>
+          <p>有急症時優先撥 119；不要為了前往特定醫院而延誤求助。</p>
+        </details>
+      </div>
+      <section id="quickGuide" class="quick-guide" hidden>
+        <h3>快速上手</h3>
+        <ol>
+          <li>每桌 4–8 人；加入後由桌長在 4 人以上時開始 10 秒倒數。倒數期間仍可加入，桌長也能取消倒數重新開放本桌。</li>
+          <li>第一局是經典模式：每位玩家拿 5 張手牌和 1 張植物牌；手牌只有自己看得到，植物牌與檯面元素公開。</li>
+          <li>輪到你時，補牌到 5 張或棄掉整手重抽，再把相符元素放到植物牌；也可使用功能牌。綠色「部」是有毒部位／範圍，橘紅色「症」是中毒症狀。</li>
+          <li>第一局後，同桌可由桌長開啟下一局；第二局起改為辨識挑戰：植物牌改放公區、隱藏名稱，依人數同時放 2–4 張。</li>
+          <li>辨識挑戰中，完成一株植物後全桌有 20 秒私下選答案，送出後不能更改。答對得 1 分；完成者答對再加 2 分。全桌都答錯時公布正解與線索。植物牌補牌堆用完且需要補牌時，遊戲結束，分數高者勝。</li>
+        </ol>
+        <p>不確定時可以先看同桌的植物牌與檯面提示；這是辨識練習，不需要真的碰觸或採食植物。</p>
+      </section>
+    </section>
+
+    <section id="gameView" class="game-view" hidden>
+      <div class="table-heading">
+        <div><p class="eyebrow">ROOM <span id="roomNumber">1</span> · LIVE TABLE</p><h2 id="tableTitle">第 1 桌</h2></div>
+        <div class="table-actions"><span class="turn-pill" id="turnPill">等待玩家</span><button class="button button-quiet" id="leaveButton">離開此桌</button></div>
+      </div>
+      <section id="gameEndBanner" class="game-end-banner" role="status" aria-live="assertive" hidden></section>
+      <section id="quizPanel" class="quiz-panel" role="dialog" aria-modal="true" aria-labelledby="quizTitle" aria-live="polite" tabindex="-1" hidden></section>
+      <section class="game-table" aria-label="第 1 桌遊戲桌面">
+        <div class="table-rail">
+          <div class="rail-heading"><strong>同桌座位 <small>座號依順時針排列</small></strong><span class="count-label" id="playerCount">0 / 8 人</span></div>
+          <div id="lobbyControls" class="lobby-controls"></div>
+        </div>
+        <section class="table-felt" aria-label="公開植物牌區">
+          <div class="felt-heading"><strong>植物牌桌面</strong><span class="count-label" id="plantCount">0 張植物牌</span></div>
+          <div class="element-legend" aria-label="元素牌分類"><span class="part-legend"><b aria-hidden="true">部</b>有毒部位／範圍</span><span class="symptom-legend"><b aria-hidden="true">症</b>中毒症狀</span></div>
+          <div class="table-surface" id="tableSurface">
+            <div class="players-list" id="playersList" aria-label="順時針座位"></div>
+            <div id="plantBoard" class="plant-board"></div>
+            <section id="myPlantZone" class="my-plant-zone" aria-label="你的植物牌" hidden>
+              <div class="my-plant-heading"><strong>★ 我的植物牌</strong><span>植物牌放在這裡；請從手牌選元素牌放到空缺上</span></div>
+              <div id="myPlantBoard" class="my-plant-board"></div>
+            </section>
+            <div id="emptyBoard" class="empty-board" hidden>檯面上暫時沒有植物牌。</div>
+            <div class="pass-direction-key" aria-label="傳牌方向"><span>↻ 向左傳：順時針下一席</span><span>↺ 向右傳：逆時針上一席</span></div>
+          </div>
+        </section>
+      </section>
+      <section class="hand-zone" aria-label="你的手牌和出牌操作">
+        <div class="hand-zone-heading"><div><p class="eyebrow">你的座位</p><h3>我的手牌</h3></div><span class="count-label" id="handCount">手牌 0</span></div>
+        <p class="helper-copy" id="handHelp">開局後，點選一張元素牌，再點植物牌上相同的空缺元素。</p>
+        <div class="hand-cards" id="handCards"></div>
+        <div class="hand-actions" id="handActions"></div>
+      </section>
+      <details class="table-details">
+        <summary>本桌紀錄與遊戲提醒</summary>
+        <ol id="activityLog" class="activity-log"></ol>
+        <p><strong>經典模式（第一局）：</strong>植物牌屬於個別玩家；湊齊別人的植物會讓完成者得分、持有人扣分，自己的植物完成則相抵為 0 分。</p>
+        <p><strong>辨識挑戰（第二局起）：</strong>植物牌放在公區且隱藏名稱；每桌依人數放 2–4 張。每張完成後全桌各自密答 20 秒，答對得 1 分，完成者答對再得 2 分；逾時未答或答錯不扣分。全桌都答錯會公布正解及部位、症狀線索。</p>
+        <p>功能牌共 4 種、每種 1 張：全員向左傳、全員向右傳、選一位玩家交換手牌，以及抽 2 張後選 1 張手牌棄掉。棄掉的牌進棄牌堆；使用功能牌後仍可繼續出牌。抽牌功能牌需要牌庫或棄牌堆至少有 1 張牌。左右方向依加入桌次的順序判定，請按座位順時針加入。</p>
+        <p class="safety-copy">真實疑似誤食：立即告知老師／家長並求助專業人員；不要催吐或自行處置。緊急狀況撥 <a href="tel:119">119</a>，24 小時毒物諮詢 <a href="tel:0228717121">02-2871-7121</a>。遊戲內容不作為診斷或治療依據。</p>
+      </details>
+    </section>
+    <footer class="footer"><span>課堂版 · 四桌分房</span><span>玩家手牌私有 · 遊戲檯面公開</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
